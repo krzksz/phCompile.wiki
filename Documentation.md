@@ -33,3 +33,50 @@ $template = new PhCompile\Template\Template($phCompile);
 $template->loadHTML('template.html');
 $template->setHTML('<span ng-bind="foo"></span>');
 ```
+### Scope data
+ngPhCompile tries to mimic AngularJS $scope which is represented by `PhCompile/Scope` class. It's main feature is access unification which lets you get nested data using both PHP and JS style which means that
+`foo.bar` and `foo['bar']` or `foo["bar"]` will return the same value located under `bar` key corresponding to `foo` key inside main `PhCompile/Scope` array, those strings are called _access strings_.
+`PhCompile/Scope::setData` Sets new data inside scope.
+`PhCompile/Scope::getData` Returns data corresponding to access string.
+```php
+$scope = new PhCompile\Scope();
+$scope->setData(array(
+    'foo' => array(
+        'bar' => 'baz'
+    )
+);
+$scope->getData('foo.bar') === $scope->getData('foo["bar"]') === 'baz';
+```
+When loading scope data from JSON remember to make `json_decode` return associative array by setting second parameter to true!
+```php
+$scope = new PhCompile\Scope();
+$scope->setData(json_decode(file_get_contents('data.json'), true));
+```
+## Configuration
+Configuration is stored inside `PhCompile\PhCompile` object as `PhCompile\Scope` object. Existing config keys are getting overwritten with new values upon insert.
+`PhCompile\PhCompile:setConfig` Sets new config.
+
+`PhCompile\PhCompile:getConfig` Returns config corresponding to access string.
+```php
+require 'vendor/autoload.php';
+$phCompile = new PhCompile\PhCompile();
+$phCompile->setConfig(array(
+        'custom.key' => 'custom.value'
+    )
+);
+```
+Default configuration stands as follows:
+```php
+array(
+    'compile' => array(
+        /**
+         * Class used to tag server side compiled elements.
+         */
+        'class' => 'ng-phcompile',
+        /**
+         * Attribute used to tag server side compiled expressions.
+         */
+        'attr' => 'ng-phcompile'
+    )
+);
+```
