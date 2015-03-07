@@ -1,7 +1,6 @@
-#Docs
 Welcome to ngPhCompile docs!
 ### Table of contents
-* Installation
+* [Installation](https://github.com/krzksz/ngPhCompile/wiki/Documentation#installation-via-composer)
 
 ## Installation via Composer
 The recommended way to install ngPhCompile is by using [Composer](https://getcomposer.org/).
