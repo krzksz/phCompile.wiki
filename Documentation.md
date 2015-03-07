@@ -12,3 +12,24 @@ After installing the only thing you need to do is to include Composer's autoload
 require 'vendor/autoload.php';
 $phCompile = new PhCompile\PhCompile();
 ```
+## Usage
+To compile your templates you are going to use two main classes: `PhCompile\PhCompile`, which holds important data like configuration and registered directives, and `PhCompile\Template\Template`, which is an abstract representation of your template. Below you can see a simple example of HTML compiling:
+```php
+require 'vendor/autoload.php';
+$phCompile = new PhCompile\PhCompile();
+$template = new PhCompile\Template\Template($phCompile);
+$template->loadHTML('template.html');
+$template->setScope(new \PhCompile\Scope(json_decode(file_get_contents('data.json'), true)));
+echo $template->compile();
+```
+### Loading templates
+`PhCompile\Template\Template::loadHTML`: Loads HTML from file.
+
+`PhCompile\Template\Template::setHTML`: Loads HTML from string.
+```php
+require 'vendor/autoload.php';
+$phCompile = new PhCompile\PhCompile();
+$template = new PhCompile\Template\Template($phCompile);
+$template->loadHTML('template.html');
+$template->setHTML('<span ng-bind="foo"></span>');
+```
