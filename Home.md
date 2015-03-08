@@ -84,3 +84,15 @@ array(
     )
 );
 ```
+You can of course access and overwrite this configuration however you want:
+```php
+$phCompile->setConfig(
+    array(
+        'compile' => array('class' => 'custom-class')
+    )
+);
+echo $phCompile->getConfig('compile.class'); // Outputs "custom-class"
+echo $phCompile->getConfig('compile["class"]'); // Also outputs "custom-class"
+echo $phCompile->getConfig('compile.attr'); // Outputs "ng-phcompile"
+echo $phCompile->getConfig('compile["attr"]'); // Also outputs "ng-phcompile"
+```
