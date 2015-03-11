@@ -5,8 +5,8 @@ Welcome to ngPhCompile docs!
   * [Loading templates](https://github.com/krzksz/ngPhCompile/wiki#loading-templates) 
   * [Scope data](https://github.com/krzksz/ngPhCompile/wiki#scope-data) 
 * [Configuration](https://github.com/krzksz/ngPhCompile/wiki#configuration)
+* [Expressions](https://github.com/krzksz/phCompile/wiki#expressions)
 * [Directives](https://github.com/krzksz/phCompile/wiki#directives)
-  *
 * [Custom Directives](https://github.com/krzksz/phCompile/wiki#adding-custom-directives)
 * [Client Side](https://github.com/krzksz/phCompile/wiki#client-side-changes-reverting)
 
