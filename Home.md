@@ -1,10 +1,10 @@
 Welcome to ngPhCompile docs!
 ### Table of contents
-* [Installation](https://github.com/krzksz/ngPhCompile/wiki/Documentation#installation-via-composer)
-* [Usage](https://github.com/krzksz/ngPhCompile/wiki/Documentation#usage)
-  * [Loading templates](https://github.com/krzksz/ngPhCompile/wiki/Documentation#loading-templates) 
-  * [Scope data](https://github.com/krzksz/ngPhCompile/wiki/Documentation#scope-data) 
-* [Configuration](https://github.com/krzksz/ngPhCompile/wiki/Documentation#configuration)
+* [Installation](https://github.com/krzksz/phCompile/wiki#installation-via-composer)
+* [Usage](https://github.com/krzksz/ngPhCompile/wiki#usage)
+  * [Loading templates](https://github.com/krzksz/ngPhCompile/wiki#loading-templates) 
+  * [Scope data](https://github.com/krzksz/ngPhCompile/wiki#scope-data) 
+* [Configuration](https://github.com/krzksz/ngPhCompile/wiki#configuration)
 
 ## Installation via Composer
 The recommended way to install ngPhCompile is by using [Composer](https://getcomposer.org/).
