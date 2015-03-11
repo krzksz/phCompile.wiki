@@ -159,7 +159,7 @@ Another thing to remember when creating custom directives is that it has to be p
 1. Add `directive.class` class read from configuration to every element that should be removed by JavaScript.
 2. Add `directive.attr` attribute read from configuration to every element which should be replaced with attribute's value.
 
-** Client Side Changes Reverting
+## Client Side Changes Reverting
 All of the changes made inside HTML templates during compile process have to be reverted on the client side.
 This process is quite simple and require following steps:
 
