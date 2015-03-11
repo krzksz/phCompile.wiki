@@ -5,6 +5,7 @@ Welcome to ngPhCompile docs!
   * [Loading templates](https://github.com/krzksz/ngPhCompile/wiki#loading-templates) 
   * [Scope data](https://github.com/krzksz/ngPhCompile/wiki#scope-data) 
 * [Configuration](https://github.com/krzksz/ngPhCompile/wiki#configuration)
+* [Custom Directives](https://github.com/krzksz/phCompile/wiki#adding-custom-directives)
 
 ## Installation via Composer
 The recommended way to install ngPhCompile is by using [Composer](https://getcomposer.org/).
@@ -140,7 +141,7 @@ class NgCustom extends Directive{
         /**
          * Set directive priority(optional, default: 0).
          */
-        $this->setPriority(1000);
+        $this->setPriority(1234);
     }
 
     public function compile(\DOMElement $domElement, Scope $scope)
@@ -152,4 +153,24 @@ class NgCustom extends Directive{
 $phCompile = new PhCompile\PhCompile();
 $phCompile->addDirective(new Custom\NgCustom($phCmpile));
 ```
-You can also check out default directives that come along with PhCompile insile `PhCompile\Template\Directive` directory for more information.
+You can also check out default directives that come along with PhCompile inside `PhCompile\Template\Directive` directory for more information.
+
+Another thing to remember when creating custom directives is that it has to be possible to revert all of the changes in HTML made by PhCompile in JavaScript on the client side. To achieve that we use following convention:
+1. Add `directive.class` class read from configuration to every element that should be removed by JavaScript.
+2. Add `directive.attr` attribute read from configuration to every element which should be replaced with attribute's value.
+
+** Client Side Changes Reverting
+All of the changes made inside HTML templates during compile process have to be reverted on the client side.
+This process is quite simple and require following steps:
+
+1. Remove `ng-app` from your HTML so `AngularJS` won't fire automatically.
+2. Add `phCompil.min.js` script to your HTML.
+3. Run:
+```js
+phCompile.revert();
+angular.bootstrap(document, ['myApp']);
+```
+You can also pass custom class and/or attribute name to `phCompile.revert` if you changed them on the server side.
+```js
+phCompile.revert('custom-class`, 'custom-attribute');
+```
