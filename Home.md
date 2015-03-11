@@ -114,6 +114,79 @@ $phCompile = new PhCompile\PhCompile(
 ```
 **Note that if you don't want PhCompile to add default directives you have to tell on construction just like in example above.**
 
+## Directives
+
+### {{ }} expressions
+Expressions work just like in AngularJS, any value or code inside {{}} is replaced with it's evaluation. Remember that function calls inside expressions are forbidden and using them will cause `InvalidExpressionException` to be thrown because of `eval` usage and security reasons.
+```php
+$phCompile = new \PhCompile\PhCompile();
+$template = new \PhCompile\Template\Template($phCompile);
+$template->setHtml('{{foo}}');
+
+$template->getScope()->setData(array('foo'=>'bar'));
+echo $template->compile(); // Outputs <span ng-phcompile="foo">bar</span>
+```
+```php
+$phCompile = new \PhCompile\PhCompile();
+$template = new \PhCompile\Template\Template($phCompile);
+$template->setHtml('{{2+2*2}}');
+echo $template->compile(); // Outputs <span ng-phcompile="2+2*2">6</span>
+```
+As you propably noticed, expression value has been covered with `span` element with `ng-phcompile` attribute. This mechanism lets you revert template back on the client-site when AngularJS gets ready.
+#### ng-repeat
+ng-repeat attribute also works similar to AngularJS and supports both `foo in bar` and `(foo, bar) in baz` methods. The only difference is that phCompile leaves first copy of the element uncompiled with `ng-hide` class, so you can use it when AngularJS kicks in on the client side.
+
+```php
+$phCompile = new \PhCompile\PhCompile();
+$template = new \PhCompile\Template\Template($phCompile);
+
+$template->setHtml('<span ng-repeat="foo in bar">{{foo.baz}}</span>');
+$template->getScope()->setData(
+	array(
+    	'bar'   =>  array(
+        	array(
+            	'baz'   =>  'zaz'
+            )
+        )
+	)
+);
+
+echo $template->compile();
+```
+Will output:
+```html
+<span ng-repeat="foo in bar" class="ng-hide">
+	{{foo.baz}}
+</span>
+<span class="ng-phcompile">
+	<span ng-phcompile="foo.baz">zaz</span>
+</span>
+```
+#### ng-bind
+ng-bind is one of the attributes that doesn't introduce any additional attributes or classes. This is because it doesn't interrupt AngularJS in any way.
+
+```php
+$phCompile = new \PhCompile\PhCompile();
+$template = new \PhCompile\Template\Template($phCompile);
+
+$template->setHtml('<span ng-bind="foo"></span>');
+$template->getScope()->setData(array('foo'=>'bar'));
+
+echo $template->compile(); // Outputs <span ng-bind="foo">bar</span>
+```
+#### ng-hide, ng-show
+Those visibility classes are also supported in a AngularJS way, `ng-hide` class is added to certain element when conditions are met. They also don't add any extra classes or attributes to template.
+
+```php
+$phCompile = new \PhCompile\PhCompile();
+$template = new \PhCompile\Template\Template($phCompile);
+
+$template->setHtml('<span ng-hide="foo"></span>');
+$template->getScope()->setData(array('foo'=>true));
+
+echo $template->compile(); // Outputs <span ng-hide="foo" class="ng-hide">bar</span>
+```
+
 ## Adding Custom Directives
 Adding custom directives is as simple as extending `PhCompile\Template\Directive\Directive` and adding it to `PhCompile\PhCompile`, e.g.:
 ```php
