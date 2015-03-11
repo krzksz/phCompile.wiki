@@ -116,9 +116,7 @@ $phCompile = new PhCompile\PhCompile(
 ```
 **Note that if you don't want PhCompile to add default directives you have to tell on construction just like in example above.**
 
-## Directives
-
-### {{ }} expressions
+## Expressions
 Expressions work just like in AngularJS, any value or code inside {{}} is replaced with it's evaluation. Remember that function calls inside expressions are forbidden and using them will cause `InvalidExpressionException` to be thrown because of `eval` usage and security reasons.
 ```php
 $phCompile = new \PhCompile\PhCompile();
@@ -135,6 +133,9 @@ $template->setHtml('{{2+2*2}}');
 echo $template->compile(); // Outputs <span ng-phcompile="2+2*2">6</span>
 ```
 As you propably noticed, expression value has been covered with `span` element with `ng-phcompile` attribute. This mechanism lets you revert template back on the client-site when AngularJS gets ready.
+
+## Directives
+
 #### ng-repeat
 ng-repeat attribute also works similar to AngularJS and supports both `foo in bar` and `(foo, bar) in baz` methods. The only difference is that phCompile leaves first copy of the element uncompiled with `ng-hide` class, so you can use it when AngularJS kicks in on the client side.
 
