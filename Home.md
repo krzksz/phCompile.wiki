@@ -81,6 +81,12 @@ array(
          * Attribute used to tag server side compiled expressions.
          */
         'attr' => 'ng-phcompile'
+    ),
+    'directive' => array(
+        /**
+         * Tells if PhCompile should add default directives on construct.
+         */
+        'defaults'  =>  true
     )
 );
 ```
@@ -96,3 +102,12 @@ echo $phCompile->getConfig('compile["class"]'); // Also outputs "custom-class"
 echo $phCompile->getConfig('compile.attr'); // Outputs "ng-phcompile"
 echo $phCompile->getConfig('compile["attr"]'); // Also outputs "ng-phcompile"
 ```
+It is also possible to pass configuration to `PhCompile\PhCompile::__construct`.
+```php
+$phCompile = new PhCompile\PhCompile(
+    array(
+        'directive' => array('defaults' => false)
+    )
+);
+```
+**Note that if you don't want PhCompile to add default directives you have to tell on construction just like in example above.**
