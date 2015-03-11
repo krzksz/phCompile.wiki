@@ -6,6 +6,7 @@ Welcome to ngPhCompile docs!
   * [Scope data](https://github.com/krzksz/ngPhCompile/wiki#scope-data) 
 * [Configuration](https://github.com/krzksz/ngPhCompile/wiki#configuration)
 * [Custom Directives](https://github.com/krzksz/phCompile/wiki#adding-custom-directives)
+* [Client Side](https://github.com/krzksz/phCompile/wiki#client-side-changes-reverting)
 
 ## Installation via Composer
 The recommended way to install ngPhCompile is by using [Composer](https://getcomposer.org/).
