@@ -111,3 +111,45 @@ $phCompile = new PhCompile\PhCompile(
 );
 ```
 **Note that if you don't want PhCompile to add default directives you have to tell on construction just like in example above.**
+
+## Adding Custom Directives
+Adding custom directives is as simple as extending `PhCompile\Template\Directive\Directive` and adding it to `PhCompile\PhCompile`, e.g.:
+```php
+namespace Custom;
+
+use PhCompile\PhCompile,
+    PhCompile\Scope,
+    PhCompile\Template\Directive\Directive;
+
+class NgCustom extends Directive{
+
+    public function __construct(PhCompile $phCompile)
+    {
+        /**
+         * Call parent constructor(required).
+         */
+        parent::__construct($phCompile);
+        /**
+         * Set directive name(required).
+         */
+        $this->setName('ng-repeat');
+        /**
+         * Set directive restrict(optional, default: 'AEC').
+         */
+        $this->setRestrict('A');
+        /**
+         * Set directive priority(optional, default: 0).
+         */
+        $this->setPriority(1000);
+    }
+
+    public function compile(\DOMElement $domElement, Scope $scope)
+    {
+        // Do whatever you want with given DOM element and Scope data.
+    }
+}```
+```php
+$phCompile = new PhCompile\PhCompile();
+$phCompile->addDirective(new Custom\NgCustom($phCmpile));
+```
+You can also check out default directives that come along with PhCompile insile `PhCompile\Template\Directive` directory for more information.
